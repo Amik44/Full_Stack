@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Stack Architecture Demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .tech-box {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .tech-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important;
+        }
+        .active-tier {
+            border: 3px solid #0d6efd !important;
+            background-color: #f0f7ff !important;
+        }
+        .flow-arrow {
+            font-size: 2rem;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <div class="container py-5">
+        <header class="text-center mb-5">
+            <h1 class="display-5 fw-bold text-primary">Full Stack Architecture Demo</h1>
+            <p class="lead text-muted">Click on any layer of the stack to see how it operates and processes data.</p>
+        </header>
+
+        <div class="row align-items-center text-center g-3 mb-5">
+            <div class="col-md-3">
+                <div id="frontend-card" class="card h-100 shadow-sm tech-box p-3" onclick="showTier('frontend')">
+                    <div class="card-body">
+                        <h3 class="card-title h5 fw-bold text-success">1. Presentation Layer</h3>
+                        <p class="card-text small text-muted">The Client-Side (UI/UX)</p>
+                        <span class="badge bg-success me-1">HTML</span>
+                        <span class="badge bg-success me-1">CSS</span>
+                        <span class="badge bg-success">JavaScript</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-1 d-none d-md-block">
+                <div class="flow-arrow">⇄</div>
+            </div>
+
+            <div class="col-md-4">
+                <div id="backend-card" class="card h-100 shadow-sm tech-box p-3" onclick="showTier('backend')">
+                    <div class="card-body">
+                        <h3 class="card-title h5 fw-bold text-warning text-dark">2. Application Logic Layer</h3>
+                        <p class="card-text small text-muted">The Server-Side (Business Logic)</p>
+                        <span class="badge bg-dark me-1">Node.js</span>
+                        <span class="badge bg-dark me-1">Express</span>
+                        <span class="badge bg-dark">APIs</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-1 d-none d-md-block">
+                <div class="flow-arrow">⇄</div>
+            </div>
+
+            <div class="col-md-3">
+                <div id="database-card" class="card h-100 shadow-sm tech-box p-3" onclick="showTier('database')">
+                    <div class="card-body">
+                        <h3 class="card-title h5 fw-bold text-danger">3. Data Layer</h3>
+                        <p class="card-text small text-muted">The Storage (Persistence)</p>
+                        <span class="badge bg-danger me-1">MySQL</span>
+                        <span class="badge bg-danger">MongoDB</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow">
+                    <div class="card-header bg-dark text-white fw-bold py-3" id="details-header">
+                        Interactive Console: Click a layer above to begin
+                    </div>
+                    <div class="card-body p-4" id="details-body">
+                        <p class="text-muted mb-0">Understanding full stack development requires seeing how data flows end-to-end. Click on the <strong>Presentation</strong>, <strong>Logic</strong>, or <strong>Data</strong> layers above to dynamically inspect their roles, technologies, and responsibilities within a web ecosystem.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const detailsData = {
+            frontend: {
+                title: "💻 Presentation Layer (Front-End) Selected",
+                bgClass: "bg-success",
+                html: `<h5>Role & Responsibility:</h5>
+                       <p>This is everything the user directly interacts with inside their web browser. Its core goal is to provide a clean, responsive, and intuitive user experience.</p>
+                       <ul>
+                           <li><strong>HTML:</strong> Provides the semantic structure and skeleton of the webpage.</li>
+                           <li><strong>CSS / Bootstrap:</strong> Manages layout, colors, typography, and responsive scaling across devices.</li>
+                           <li><strong>JavaScript:</strong> Adds interactivity, handles form input validation, and dispatches asynchronous network requests (Fetch API/Axios) to the server without reloading the page.</li>
+                       </ul>`
+            },
+            backend: {
+                title: "⚙️ Application Logic Layer (Back-End) Selected",
+                bgClass: "bg-warning text-dark",
+                html: `<h5>Role & Responsibility:</h5>
+                       <p>Operating entirely on a web server, this layer acts as the brain of the application. It receives incoming data requests from the front-end, runs validation algorithms, applies business logic, and manages access permissions.</p>
+                       <ul>
+                           <li><strong>Routing:</strong> Listens for specific HTTP endpoints (like <code>/api/login</code> or <code>/api/products</code>).</li>
+                           <li><strong>Security:</strong> Encrypts user passwords, authenticates tokens, and protects against unauthorized database requests.</li>
+                           <li><strong>Middlewares:</strong> Parses data packets and ensures request payloads match format expectations before passing them downstream.</li>
+                       </ul>`
+            },
+            database: {
+                title: "🗄️ Data Layer (Database) Selected",
+                bgClass: "bg-danger",
+                html: `<h5>Role & Responsibility:</h5>
+                       <p>The final layer handles permanent storage. Web servers are inherently stateless; they forget information the moment a request concludes. The database provides long-term persistence.</p>
+                       <ul>
+                           <li><strong>Relational (SQL):</strong> Uses tables, strict rows, and schemas (e.g., MySQL) to maintain structural integrity. Excellent for financial logs or user profiles.</li>
+                           <li><strong>Non-Relational (NoSQL):</strong> Uses flexible JSON-like documents (e.g., MongoDB), prioritizing rapid scalability and dynamic attributes.</li>
+                           <li><strong>Operations:</strong> Executes <strong>CRUD</strong> functionality (Create, Read, Update, Delete) requested by the server logic layer.</li>
+                       </ul>`
+            }
+        };
+
+        function showTier(tier) {
+            // Remove 'active-tier' class from all cards
+            document.getElementById('frontend-card').classList.remove('active-tier');
+            document.getElementById('backend-card').classList.remove('active-tier');
+            document.getElementById('database-card').classList.remove('active-tier');
+
+            // Add 'active-tier' to clicked card
+            document.getElementById(`${tier}-card`).classList.add('active-tier');
+
+            // Update Header and Body with new content
+            const header = document.getElementById('details-header');
+            const body = document.getElementById('details-body');
+
+            // Reset classes on header
+            header.className = "card-header fw-bold py-3 text-white " + detailsData[tier].bgClass;
+            header.innerHTML = detailsData[tier].title;
+            
+            // Insert HTML content
+            body.innerHTML = detailsData[tier].html;
+        }
+    </script>
+</body>
+</html>
